@@ -1,0 +1,206 @@
+:root {
+  --sky: #d9ecf7;
+  --blue: #0b5fa5;
+  --yellow: #ffc62b;
+  --red: #c4322b;
+  --green: #17693f;
+  --ink: #14283a;
+  --counter: #ffffff;
+
+  color: var(--ink);
+  background: var(--sky);
+  font: 1rem/1.45 'Hanken Grotesk Variable', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-family: 'Lilita One', sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.masthead,
+.cart,
+.street,
+footer {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.masthead {
+  padding-block: 3rem 2.5rem;
+}
+
+.masthead h1 {
+  color: var(--blue);
+  font-size: clamp(3.25rem, 11vw, 7rem);
+}
+
+.masthead p {
+  margin-top: 0.75rem;
+  font-size: 1.2rem;
+}
+
+.cart {
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  background: var(--yellow);
+}
+
+.cart h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+/* Kept to the left, so the open chat in the right corner doesn't cover the prices or Remove. */
+.cart ul {
+  max-width: 32rem;
+  list-style: none;
+}
+
+.cart li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cart-cost,
+.cart-total {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.cart-total {
+  margin-top: 0.5rem;
+}
+
+.cart button {
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cart button:focus-visible {
+  outline: 3px solid var(--blue);
+}
+
+.street {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 2rem 1.5rem;
+}
+
+/* Each kiosk is a painted signboard, a scalloped awning and a counter. */
+.kiosk {
+  --paint: var(--blue);
+  background: var(--counter);
+}
+
+.kiosk:nth-child(2) {
+  --paint: var(--red);
+}
+
+.kiosk:nth-child(3) {
+  --paint: var(--green);
+}
+
+.kiosk h2 {
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--paint);
+  color: #fff;
+  font-size: 2rem;
+}
+
+.kiosk h2::after {
+  content: '';
+  display: block;
+  height: 1.25rem;
+  margin: 1rem -1.25rem -2.25rem;
+  background: radial-gradient(circle at 50% 0, var(--yellow) 1.2rem, transparent 1.25rem) 0 0 / 2.5rem 100% round;
+}
+
+.kiosk ul {
+  padding: 2rem 1.25rem 0.75rem;
+  list-style: none;
+}
+
+.dish {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 1rem;
+  padding-block: 0.85rem;
+}
+
+.dish + .dish {
+  border-top: 1px solid var(--sky);
+}
+
+.dish-name,
+.dish-price {
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.dish-price,
+.dish-stock {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dish-notes,
+.dish-stock {
+  color: #4a6072;
+  font-size: 0.9375rem;
+}
+
+.dish-sold-out .dish-name,
+.dish-sold-out .dish-price {
+  color: #5b6f7f;
+  text-decoration: line-through;
+}
+
+.dish-sold-out .dish-stock {
+  color: var(--red);
+  font-weight: 650;
+}
+
+/* Dishes under an answer in the chat */
+.suggestions {
+  list-style: none;
+}
+
+.suggestions li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0.75rem;
+  border-left: 0.375rem solid var(--yellow);
+  background: var(--sky);
+}
+
+.suggestions li + li {
+  margin-top: 0.5rem;
+}
+
+footer {
+  padding-block: 2.5rem;
+  font-size: 0.9375rem;
+}
